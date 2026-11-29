@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-29T19:37:58+09:00",
+  "generatedAt": "2026-11-30T01:48:45+09:00",
   "domesticDataMeta": {
-    "priceUpdatedAt": "2026-11-29T01:11:48+09:00",
-    "forecastUpdatedAt": "2026-11-29T01:11:48+09:00",
+    "priceUpdatedAt": "2026-11-30T01:17:14+09:00",
+    "forecastUpdatedAt": "2026-11-30T01:17:14+09:00",
     "priceFallbackCount": 2971
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-11-29T19:37:58+09:00"
+    "priceUpdatedAt": "2026-11-30T01:48:45+09:00"
   },
   "exchangeRate": {
     "value": 1338.5,
@@ -7871,8 +7871,8 @@
       "순이익_PER": 343.3775,
       "ROE": -2.27,
       "순차입금비율": null,
-      "부채비율": 9.07,
-      "자기자본비율": 91.69,
+      "부채비율": 7.08,
+      "자기자본비율": 93.39,
       "순현금지표 소스": "부채비율"
     },
     {
