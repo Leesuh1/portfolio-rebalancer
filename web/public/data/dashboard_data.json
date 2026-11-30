@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-01T05:21:35+09:00",
+  "generatedAt": "2026-12-01T08:09:54+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-01T05:15:44+09:00",
     "forecastUpdatedAt": "2026-12-01T05:15:44+09:00",
     "priceFallbackCount": 2971
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-12-01T05:21:35+09:00"
+    "priceUpdatedAt": "2026-12-01T08:09:54+09:00"
   },
   "exchangeRate": {
     "value": 1327.0,
     "asOf": "2026-12-01",
-    "updatedAt": "2026-12-01 05:18",
+    "updatedAt": "2026-12-01 06:35",
     "changePct": -0.79,
     "source": "네이버 증권",
     "fallback": false
