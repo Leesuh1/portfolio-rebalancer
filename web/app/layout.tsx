@@ -4,10 +4,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-rebalancer-alpha.vercel.app"),
   title: "모두의 ETF",
-  description: "자산 배분과 포트폴리오 관리를 위한 투자 도구",
+  description: "투자 금액과 성향에 맞춘 자산배분 가이드와 국내주식 추천 포트폴리오",
   openGraph: {
     title: "모두의 ETF",
-    description: "자산 배분과 포트폴리오 관리를 위한 투자 도구",
+    description: "투자 금액과 성향에 맞춘 자산배분 가이드와 국내주식 추천 포트폴리오",
     url: "https://portfolio-rebalancer-alpha.vercel.app",
     siteName: "모두의 ETF",
     locale: "ko_KR",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "모두의 ETF",
-    description: "자산 배분과 포트폴리오 관리를 위한 투자 도구",
+    description: "투자 금액과 성향에 맞춘 자산배분 가이드와 국내주식 추천 포트폴리오",
     images: ["/og-image.svg"],
   },
 };

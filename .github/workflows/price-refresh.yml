@@ -21,6 +21,7 @@ permissions:
 jobs:
   refresh-domestic-prices:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -35,6 +36,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Test domestic quote parsing and fallback handling
+        run: python -m unittest discover -s tests -v
 
       - name: Refresh domestic prices only
         run: python portfolio_dashboard.py --domestic-price-only

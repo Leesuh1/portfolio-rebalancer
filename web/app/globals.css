@@ -1573,6 +1573,19 @@ select {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.financial-card-metrics {
+  margin: 12px 0;
+}
+
+.portfolio-row-card .portfolio-title-line {
+  flex-wrap: wrap;
+}
+
+.portfolio-row-card .portfolio-head-factors {
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+}
+
 .factor-chip-row {
   display: flex;
   flex-wrap: wrap;

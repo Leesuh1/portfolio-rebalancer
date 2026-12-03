@@ -907,8 +907,8 @@ def build_stock_universe(
 def get_snapshot_batch_gicodes() -> list[str]:
     selection_presets = get_selection_presets()
     codes: list[str] = []
-    for preset_name in ["기본 관심 종목", "코스피 대표 30개", "코스닥 대표 20개"]:
-        for code in selection_presets.get(preset_name, []):
+    for preset_codes in selection_presets.values():
+        for code in preset_codes:
             if code not in codes:
                 codes.append(code)
     return codes
@@ -960,12 +960,29 @@ def pick_roe_value(stock_df: pd.DataFrame, calendar_year: int) -> tuple[float | 
 
 
 def run_batch_check(gicodes: list[str] | None = None) -> tuple[pd.DataFrame, list[str], dict[str, str]]:
+    codes = list(dict.fromkeys(get_top30_gicodes() if gicodes is None else gicodes))
+    frames, excluded, reasons = [], [], {}
+    # Bound concurrent requests while covering every selectable stock.
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for frame, missing, details in executor.map(_check_single_stock, codes):
+            if not frame.empty:
+                frames.append(frame)
+            excluded.extend(missing)
+            reasons.update(details)
+    return (pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()), excluded, reasons
+
+
+def _check_single_stock(gicode: str) -> tuple[pd.DataFrame, list[str], dict[str, str]]:
+    return _run_batch_check_serial([gicode])
+
+
+def _run_batch_check_serial(gicodes: list[str]) -> tuple[pd.DataFrame, list[str], dict[str, str]]:
     incomplete_stocks: list[str] = []
     incomplete_reasons: dict[str, str] = {}
     all_results: list[pd.DataFrame] = []
     calendar_year = now_kst().year
 
-    for gicode in gicodes or get_top30_gicodes():
+    for gicode in gicodes:
         try:
             html = load_fnguide_html(gicode)
             stock_name = extract_fnguide_stock_name(html, gicode)
@@ -985,7 +1002,7 @@ def run_batch_check(gicodes: list[str] | None = None) -> tuple[pd.DataFrame, lis
             roe_value, roe_year, roe_source = pick_roe_value(yearly_df, calendar_year)
 
             if operating_forecast is None or net_forecast is None or roe_value is None:
-                incomplete_stocks.append(stock_name)
+                incomplete_stocks.append(gicode)
                 missing_items: list[str] = []
                 if operating_forecast is None:
                     missing_items.append("영업이익")
@@ -993,7 +1010,7 @@ def run_batch_check(gicodes: list[str] | None = None) -> tuple[pd.DataFrame, lis
                     missing_items.append("당기순이익")
                 if roe_value is None:
                     missing_items.append("ROE")
-                incomplete_reasons[stock_name] = f"{'·'.join(missing_items)} 데이터 없음"
+                incomplete_reasons[gicode] = f"데이터 부족: {'·'.join(missing_items)} 데이터 없음"
             else:
                 yearly_df["기준연도"] = this_year
                 yearly_df["적용 영업이익(E)"] = operating_forecast
@@ -1011,7 +1028,9 @@ def run_batch_check(gicodes: list[str] | None = None) -> tuple[pd.DataFrame, lis
         except Exception as exc:
             print(f"error: {gicode} -> {exc}")
             incomplete_stocks.append(gicode)
-            incomplete_reasons[gicode] = "데이터 파싱 오류"
+            incomplete_reasons[gicode] = ("수집 실패: 원본 요청 실패 (재시도 필요)"
+                if isinstance(exc, (ConnectionError, requests.RequestException))
+                else "파싱 실패: 원본 표 구조 또는 종목 확인 실패 (데이터 부재로 단정할 수 없음)")
 
     final_df = pd.concat(all_results, ignore_index=True) if all_results else pd.DataFrame()
     return final_df, incomplete_stocks, incomplete_reasons
@@ -1039,6 +1058,78 @@ def calc_avg_growth(start: float, end: float, years: int) -> float:
         return np.nan
 
     return (shifted_end / shifted_start) ** (1 / years) - 1
+
+
+def annual_metric(payload: dict | None, name: str, year: int) -> float | None:
+    """Read an exact annual period, never substitute a quarter or another year."""
+    if not isinstance(payload, dict):
+        return None
+    header = next((h for h in payload.get("header", [])
+                   if isinstance(h, dict) and (h.get("YYMM") or h.get("NM")) == f"{year}/12"), None)
+    if header is None:
+        return None
+    row = next((r for r in payload.get("data", []) if isinstance(r, dict)
+                and str(r.get("NAME") or r.get("NM") or "").strip() == name), None)
+    value = parse_numeric_text(str(row.get(header["CD"]) or "")) if row is not None else None
+    # Numeric zero is meaningful (e.g. a company paying no dividend).
+    if row is not None and row.get(header["CD"]) == 0:
+        value = 0.0
+    return value if value is not None and np.isfinite(value) else None
+
+
+def parse_issued_shares(html: BeautifulSoup) -> dict:
+    for th in html.find_all("th"):
+        if "발행주식수" not in th.get_text() or "보통주" not in th.get_text():
+            continue
+        td = th.find_next_sibling("td")
+        parts = td.get_text(strip=True).split("/") if td else []
+        if len(parts) != 2:
+            continue
+        common, preferred = [parse_numeric_text(part) for part in parts]
+        if all(v is not None and np.isfinite(v) and v >= 0 and v.is_integer() for v in [common, preferred]) and common + preferred > 0:
+            return {"보통주발행주식수": common, "우선주발행주식수": preferred,
+                    "총발행주식수": common + preferred, "발행주식수조회시각": now_kst_iso()}
+    return {"보통주발행주식수": None, "우선주발행주식수": None,
+            "총발행주식수": None, "발행주식수조회시각": None}
+
+
+def parse_card_financial_metrics(consensus: dict | None, dividends: dict | None,
+                                 operating_year: int, net_year: int, prior_year: int,
+                                 issued_shares: dict | None = None) -> dict:
+    eps = annual_metric(consensus, "EPS", net_year)
+    operating_profit = annual_metric(consensus, "영업이익", operating_year)
+    if operating_profit is None:
+        operating_profit = annual_metric(consensus, "영업이익(발표기준)", operating_year)
+    issued_shares = issued_shares or {}
+    shares = issued_shares.get("총발행주식수")
+    # FnGuide profits are in KRW 100m, issued shares are in individual shares.
+    operating_per_share = None
+    if operating_profit is not None and shares is not None and np.isfinite(shares) and shares > 0:
+        operating_per_share = operating_profit * 100_000_000 / shares
+    return {
+        **issued_shares,
+        "전망EPS": eps,
+        "EPS_기준연도": net_year,
+        "전망주당영업이익": operating_per_share,
+        "주당영업이익_기준연도": operating_year,
+        "전년도배당성향": annual_metric(dividends, "배당성향", prior_year),
+        "배당성향_기준연도": prior_year,
+    }
+
+
+def get_card_financial_metrics(gicode: str, operating_year: int, net_year: int) -> dict:
+    def fetch(page: str, variable: str):
+        try:
+            return extract_embedded_json(load_fnguide_page(gicode, page), variable)
+        except Exception as exc:
+            print(f"card metrics unavailable: {gicode} {page}: {exc}")
+            return None
+    try:
+        shares = parse_issued_shares(load_fnguide_page(gicode, "Snapshot"))
+    except Exception:
+        shares = parse_issued_shares(BeautifulSoup("", "html.parser"))
+    return parse_card_financial_metrics(fetch("Consensus", "perforTrend"), fetch("Invest", "invDividend"),
+                                        operating_year, net_year, now_kst().year - 1, shares)
 
 
 def get_market_cap(gicode: str) -> float:
@@ -1092,43 +1183,83 @@ def normalize_quote_values(
     return current_price, previous_close, daily_change_pct
 
 
-def get_current_quote(gicode: str) -> dict[str, float]:
-    ticker = gicode.replace("A", "")
-    url = f"https://finance.naver.com/item/main.naver?code={ticker}"
+def parse_naver_quote(item: dict[str, object]) -> dict[str, object] | None:
+    """Read the KRX quote, not the separate NXT after-hours quote."""
+    price = parse_numeric_text(str(item.get("closePriceRaw") or item.get("closePrice") or ""))
+    change = parse_numeric_text(str(item.get("compareToPreviousClosePriceRaw") or item.get("compareToPreviousClosePrice") or ""))
+    direction = item.get("compareToPreviousPrice")
+    direction_code = str(direction.get("code")) if isinstance(direction, dict) else ""
+    traded_at = item.get("localTradedAt")
+    if price is None or not np.isfinite(price) or price <= 0 or change is None or not np.isfinite(change):
+        return None
+    if not isinstance(traded_at, str):
+        return None
     try:
-        response = request_with_retry(url)
-        if response is None:
-            return {"현재가": np.nan, "전일종가": np.nan, "전일종가대비등락률": np.nan}
-        soup = BeautifulSoup(response.text, "html.parser")
-        blind = soup.select_one("p.no_today span.blind")
-        if blind is None:
-            return {"현재가": np.nan, "전일종가": np.nan, "전일종가대비등락률": np.nan}
-        current_price = float(blind.get_text(strip=True).replace(",", ""))
-        exday_node = soup.select_one("p.no_exday")
-        blind_values = [node.get_text(strip=True).replace(",", "") for node in soup.select("p.no_exday em span.blind")]
-        change_amount = float(blind_values[0]) if len(blind_values) >= 1 else np.nan
-        daily_change_pct = float(blind_values[1]) if len(blind_values) >= 2 else np.nan
-
-        previous_close = np.nan
-        exday_text = exday_node.get_text(" ", strip=True) if exday_node else ""
-        if pd.notna(change_amount):
-            if "상승" in exday_text:
-                previous_close = current_price - change_amount
-            elif "하락" in exday_text:
-                previous_close = current_price + change_amount
-            else:
-                previous_close = current_price
-        current_price, previous_close, daily_change_pct = normalize_quote_values(
-            current_price, previous_close, daily_change_pct
+        # Older local Python versions only accept 3 or 6 fractional digits.
+        normalized_time = re.sub(
+            r"\.(\d{1,6})(?=[+-]\d{2}:\d{2}$)",
+            lambda match: "." + match.group(1).ljust(6, "0"),
+            traded_at,
         )
+        quote_time = datetime.fromisoformat(normalized_time)
+        if quote_time.tzinfo is None:
+            return None
+    except ValueError:
+        return None
+    if direction_code in {"1", "2"}:  # upper limit / rising
+        signed_change = abs(change)
+    elif direction_code in {"4", "5"}:  # lower limit / falling
+        signed_change = -abs(change)
+    elif direction_code == "3" and change == 0:
+        signed_change = 0.0
+    else:
+        return None
+    previous_close = price - signed_change
+    if previous_close <= 0:
+        return None
+    return {
+        "현재가": price,
+        "전일종가": previous_close,
+        "전일종가대비등락률": round(signed_change / previous_close * 100, 2),
+        "priceAsOf": quote_time.isoformat(),
+        "priceSource": "Naver KRX",
+        "priceFallback": False,
+    }
 
-        return {
-            "현재가": current_price,
-            "전일종가": previous_close,
-            "전일종가대비등락률": daily_change_pct,
-        }
-    except Exception:
-        return {"현재가": np.nan, "전일종가": np.nan, "전일종가대비등락률": np.nan}
+
+def fetch_naver_quotes(codes: list[str]) -> dict[str, dict[str, object]]:
+    tickers = [code[1:] for code in codes if re.fullmatch(r"A[0-9A-Z]{6}", code)]
+    if not tickers:
+        return {}
+    response = request_with_retry(
+        "https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(tickers)
+    )
+    if response is None:
+        return {}
+    try:
+        payload = response.json()
+    except ValueError:
+        return {}
+    rows = payload.get("datas") if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        return {}
+    requested = set(codes)
+    quotes = {}
+    for item in rows:
+        if not isinstance(item, dict):
+            continue
+        code = "A" + str(item.get("itemCode") or "")
+        if code in requested:
+            quote = parse_naver_quote(item)
+            if quote is not None:
+                quotes[code] = quote
+    return quotes
+
+
+def get_current_quote(gicode: str) -> dict[str, object]:
+    return fetch_naver_quotes([gicode]).get(
+        gicode, {"현재가": np.nan, "전일종가": np.nan, "전일종가대비등락률": np.nan}
+    )
 
 
 def load_existing_quote_snapshot() -> dict[str, dict[str, float]]:
@@ -1156,6 +1287,9 @@ def load_existing_quote_snapshot() -> dict[str, dict[str, float]]:
                 "현재가": current_price,
                 "전일종가": previous_close,
                 "전일종가대비등락률": daily_change_pct,
+                "priceAsOf": row.get("priceAsOf"),
+                "priceSource": row.get("priceSource"),
+                "priceFallback": row.get("priceFallback", False),
             }
     return quote_map
 
@@ -1238,6 +1372,15 @@ def calc_per(market_cap: float, profit: float) -> float:
 
 
 def build_result_df(final_df: pd.DataFrame, existing_quote_map: dict[str, dict[str, float]] | None = None) -> pd.DataFrame:
+    if final_df.empty:
+        return pd.DataFrame()
+    groups = [group for _, group in final_df.groupby("종목코드", sort=False)]
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        frames = list(executor.map(lambda group: _build_result_df_serial(group, existing_quote_map), groups))
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def _build_result_df_serial(final_df: pd.DataFrame, existing_quote_map: dict[str, dict[str, float]] | None = None) -> pd.DataFrame:
     result_rows: list[dict[str, float | str]] = []
     calendar_year = now_kst().year
     existing_quote_map = existing_quote_map or {}
@@ -1266,11 +1409,13 @@ def build_result_df(final_df: pd.DataFrame, existing_quote_map: dict[str, dict[s
         quote = fallback_quote if use_fallback_quote else live_quote
         quality_metrics = get_quality_metrics(gicode)
         roe_source = get_first_non_null(stock_df["적용 ROE 소스"] if "적용 ROE 소스" in stock_df.columns else None, "없음")
+        card_metrics = get_card_financial_metrics(gicode, operating_target_year, calendar_year + 2)
 
         result_rows.append(
             {
                 "종목코드": gicode,
                 "종목명": stock_name,
+                **card_metrics,
                 "현재가": quote["현재가"],
                 "전일종가": quote["전일종가"],
                 "전일종가대비등락률": quote["전일종가대비등락률"],
@@ -1285,7 +1430,7 @@ def build_result_df(final_df: pd.DataFrame, existing_quote_map: dict[str, dict[s
                 "순이익_3Y성장률": calc_avg_growth(confirmed["당기순이익"], net_forecast, net_growth_years),
                 "시가총액": market_cap,
                 "영업이익_PER": calc_per(market_cap, operating_forecast),
-                "순이익_PER": calc_per(market_cap, net_forecast),
+                "순이익_PER": calc_per(quote["현재가"], card_metrics["전망EPS"]),
                 "ROE": forecast_roe,
                 "ROE 기준연도": roe_target_year,
                 "ROE 소스": roe_source,
@@ -1302,20 +1447,33 @@ def build_result_df(final_df: pd.DataFrame, existing_quote_map: dict[str, dict[s
     return result_df
 
 
+def apply_per_value_scores(df: pd.DataFrame, year: int) -> pd.DataFrame:
+    df = df.copy()
+    eps = pd.to_numeric(df.get("전망EPS", pd.Series(np.nan, index=df.index)), errors="coerce")
+    price = pd.to_numeric(df["현재가"], errors="coerce")
+    years = df.get("EPS_기준연도", pd.Series(np.nan, index=df.index))
+    valid = np.isfinite(eps) & (eps > 0) & np.isfinite(price) & (price > 0) & (years == year)
+    df["순이익_PER"] = (price / eps).where(valid)
+    df["저평가점수"] = 1 - df["순이익_PER"].rank(pct=True)
+    df["가치평가제외사유"] = ""
+    df.loc[~np.isfinite(price) | (price <= 0), "가치평가제외사유"] = "유효한 주가 없음"
+    df.loc[np.isfinite(eps) & (eps <= 0), "가치평가제외사유"] = f"{year}년 전망 EPS가 0 이하"
+    df.loc[~np.isfinite(eps) | (years != year), "가치평가제외사유"] = f"{year}년 전망 EPS 없음 (다른 연도 대체 안 함)"
+    return df
+
+
 def build_ranked_df(result_df: pd.DataFrame, profile: str = "균형형") -> pd.DataFrame:
     df = result_df.copy()
     weights = get_profile_weight_map(profile)
     df["P_영업성장"] = df["영업이익_3Y성장률"].rank(pct=True)
     df["P_순이익성장"] = df["순이익_3Y성장률"].rank(pct=True)
-    df["P_영업PER"] = 1 - df["영업이익_PER"].rank(pct=True)
-    df["P_순이익PER"] = 1 - df["순이익_PER"].rank(pct=True)
     df["P_ROE"] = df["ROE"].rank(pct=True)
     df["P_순차입금비율"] = 1 - df["순차입금비율"].rank(pct=True)
     df["P_부채비율"] = 1 - df["부채비율"].rank(pct=True)
     df["P_자기자본비율"] = df["자기자본비율"].rank(pct=True)
 
     df["성장점수"] = (df["P_영업성장"] + df["P_순이익성장"]) / 2
-    df["저평가점수"] = (df["P_영업PER"] + df["P_순이익PER"]) / 2
+    df = apply_per_value_scores(df, now_kst().year + 2)
 
     df["순현금점수"] = np.where(
         df["순차입금비율"].notna(),
@@ -1590,7 +1748,7 @@ def build_heatmap_figure(df: pd.DataFrame) -> go.Figure:
 
 
 def build_portfolio_df(df: pd.DataFrame, top_n: int, invest_amount: int) -> pd.DataFrame:
-    portfolio_df = df.sort_values("종합점수", ascending=False).head(top_n).copy()
+    portfolio_df = df[df["종합점수"].notna() & (df["종합점수"] > 0)].sort_values("종합점수", ascending=False).head(top_n).copy()
     total_score = (portfolio_df["종합점수"] ** 2).sum()
     portfolio_df["비중"] = (portfolio_df["종합점수"] ** 2) / total_score
     portfolio_df["투자금액"] = (portfolio_df["비중"] * invest_amount).round(0)
@@ -1829,41 +1987,66 @@ def collect_snapshot_domestic_codes(payload: dict[str, object]) -> list[str]:
 
 def fetch_snapshot_domestic_quotes(
     codes: list[str],
-    existing_quote_map: dict[str, dict[str, float]],
-    max_workers: int = 12,
-) -> tuple[dict[str, dict[str, float | None]], int]:
-    live_quote_map: dict[str, dict[str, float | None]] = {}
-    fallback_codes: set[str] = set()
-
-    def fetch_one(code: str) -> tuple[str, dict[str, float | None], bool]:
-        live_quote = get_current_quote(code)
-        fallback_quote = existing_quote_map.get(code)
-        use_fallback_quote = pd.isna(live_quote["현재가"]) and fallback_quote is not None
-        quote = fallback_quote if use_fallback_quote else live_quote
-        current_price, previous_close, daily_change_pct = normalize_quote_values(
-            quote.get("현재가"),
-            quote.get("전일종가"),
-            quote.get("전일종가대비등락률"),
-        )
-        return (
-            code,
-            {
-                "현재가": None if pd.isna(current_price) else current_price,
-                "전일종가": None if pd.isna(previous_close) else previous_close,
-                "전일종가대비등락률": None if pd.isna(daily_change_pct) else daily_change_pct,
-            },
-            use_fallback_quote,
-        )
-
+    existing_quote_map: dict[str, dict[str, object]],
+    max_workers: int = 4,
+) -> tuple[dict[str, dict[str, object]], int]:
+    # Bounded batches avoid thousands of HTML requests every refresh.
+    batches = [codes[index:index + 20] for index in range(0, len(codes), 20)]
+    live = {}
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        futures = {executor.submit(fetch_one, code): code for code in codes}
+        futures = [executor.submit(fetch_naver_quotes, batch) for batch in batches]
         for future in as_completed(futures):
-            code, quote, used_fallback = future.result()
-            live_quote_map[code] = quote
-            if used_fallback:
-                fallback_codes.add(code)
+            live.update(future.result())
 
-    return live_quote_map, len(fallback_codes)
+    if not live:
+        raise RuntimeError("국내 시세 수집에 모두 실패했습니다. 기존 가격과 갱신 시각을 보존합니다.")
+
+    quote_map = {}
+    fallback_count = 0
+    for code in codes:
+        if code in live:
+            quote_map[code] = live[code]
+            continue
+        fallback_count += 1
+        previous = existing_quote_map.get(code, {})
+        quote_map[code] = {
+            "현재가": previous.get("현재가"),
+            "전일종가": previous.get("전일종가"),
+            "전일종가대비등락률": previous.get("전일종가대비등락률"),
+            "priceAsOf": previous.get("priceAsOf"),
+            "priceSource": previous.get("priceSource"),
+            "priceFallback": True,
+        }
+    return quote_map, fallback_count
+
+
+def refresh_snapshot_value_scores(payload: dict) -> dict:
+    rows = payload.get("allRankings", [])
+    if not rows or not any("전망EPS" in row for row in rows):
+        return payload
+    year = now_kst().year + 2
+    df = apply_per_value_scores(pd.DataFrame(rows), year)
+    weights = get_profile_weight_map(payload.get("profile", "균형형"))
+    df["종합점수"] = (df["성장점수"] * weights["성장"] + df["저평가점수"] * weights["가치"]
+                        + df["ROE점수"] * weights["ROE"])
+    df["종합점수_100"] = df["종합점수"] * 100
+    df = df.sort_values("종합점수", ascending=False).reset_index(drop=True)
+    df["랭킹"] = range(1, len(df) + 1)
+    df["투자스타일"] = np.select([
+        (df["성장점수"] >= .6) & (df["저평가점수"] >= .6),
+        df["성장점수"] >= .6, df["저평가점수"] >= .6], ["고성장 저평가", "성장형", "가치형"], default="균형 관찰형")
+    def records(frame):
+        clean = frame.replace([np.inf, -np.inf], np.nan).astype(object)
+        return clean.where(pd.notna(clean), None).to_dict(orient="records")
+    eligible = df[df["종합점수"].notna()]
+    payload["allRankings"] = records(df)
+    payload["topRankings"] = records(eligible.head(10))
+    payload["topPortfolio"] = records(build_portfolio_df(df, 10, payload.get("investAmount", 20_000_000)))
+    payload["valuationMeta"] = {"method": "price / forecast EPS", "forecastYear": year,
+                                "updatedAt": now_kst_iso()}
+    payload.setdefault("summary", {}).update(rankedCount=len(eligible),
+        topScore=float(eligible["종합점수_100"].max()) if len(eligible) else 0)
+    return payload
 
 
 def apply_snapshot_domestic_price_update(
@@ -1872,10 +2055,13 @@ def apply_snapshot_domestic_price_update(
 ) -> tuple[dict[str, object], int]:
     updated_payload = json.loads(json.dumps(payload, ensure_ascii=False))
     quote_map = load_existing_quote_snapshot()
-    live_quote_map, fallback_count = fetch_snapshot_domestic_quotes(
-        collect_snapshot_domestic_codes(updated_payload),
-        quote_map,
-    )
+    for collection in ["stockUniverse", "allRankings"]:
+        for row in updated_payload.get(collection, []):
+            if isinstance(row, dict) and row.get("현재가") is not None:
+                code = row["종목코드"]
+                quote_map[code] = {**quote_map.get(code, {}), **row}
+    codes = collect_snapshot_domestic_codes(updated_payload)
+    live_quote_map, fallback_count = fetch_snapshot_domestic_quotes(codes, quote_map)
 
     for collection_name in ["allRankings", "topRankings", "topPortfolio", "stockUniverse"]:
         rows = updated_payload.get(collection_name)
@@ -1884,27 +2070,26 @@ def apply_snapshot_domestic_price_update(
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            code = row.get("종목코드")
-            if not isinstance(code, str):
-                continue
-            quote = live_quote_map.get(code)
-            if quote is None:
-                continue
-            row["현재가"] = quote["현재가"]
-            if "전일종가" in row:
-                row["전일종가"] = quote["전일종가"]
-            if "전일종가대비등락률" in row:
-                row["전일종가대비등락률"] = quote["전일종가대비등락률"]
+            quote = live_quote_map.get(row.get("종목코드"))
+            if quote is not None:
+                row.update(quote)
 
     updated_payload["generatedAt"] = now_kst_iso()
     domestic_meta = updated_payload.get("domesticDataMeta")
     if not isinstance(domestic_meta, dict):
         domestic_meta = {}
         updated_payload["domesticDataMeta"] = domestic_meta
-    domestic_meta["priceUpdatedAt"] = price_updated_at
+    # The source quote time is distinct from when this refresh was attempted.
+    source_times = [
+        quote["priceAsOf"] for quote in live_quote_map.values()
+        if not quote["priceFallback"] and quote.get("priceAsOf")
+    ]
+    domestic_meta["priceUpdatedAt"] = max(source_times, key=datetime.fromisoformat)
+    domestic_meta["priceCheckedAt"] = price_updated_at
     domestic_meta["priceFallbackCount"] = fallback_count
-
-    return updated_payload, fallback_count
+    domestic_meta["priceSuccessCount"] = len(codes) - fallback_count
+    domestic_meta["priceTotalCount"] = len(codes)
+    return refresh_snapshot_value_scores(updated_payload), fallback_count
 
 
 def write_web_snapshot(
@@ -1939,6 +2124,8 @@ def write_web_snapshot(
     ]
     excluded_details = [
         {
+            "종목코드": raw_name if raw_name in code_name_map else next(
+                (code for code, name in code_name_map.items() if name == normalized_name), None),
             "종목명": normalized_name,
             "사유": incomplete_reasons.get(raw_name, "데이터 확인 필요"),
         }
@@ -2017,6 +2204,9 @@ def write_web_snapshot(
                 "작년 당기순이익",
                 "내후년 영업이익(E)",
                 "내후년 당기순이익(E)",
+                "전망EPS", "EPS_기준연도", "전망주당영업이익", "주당영업이익_기준연도",
+                "전년도배당성향", "배당성향_기준연도",
+                "보통주발행주식수", "우선주발행주식수", "총발행주식수", "발행주식수조회시각", "가치평가제외사유",
                 "영업이익_3Y성장률",
                 "순이익_3Y성장률",
                 "영업이익_PER",
@@ -2038,6 +2228,8 @@ def write_web_snapshot(
         payload["externalDataMeta"] = {
             "priceUpdatedAt": existing_external_meta.get("priceUpdatedAt"),
         }
+    # Refresh the entire universe on full runs too, not only the ranked stocks.
+    payload, _ = apply_snapshot_domestic_price_update(payload, price_updated_at)
     return write_snapshot_payload(payload)
 
 
@@ -2130,7 +2322,9 @@ def main() -> None:
         forecast_updated_at=forecast_updated_at,
         price_fallback_count=price_fallback_count,
         existing_payload=existing_payload,
-        refresh_external_assets=not domestic_price_only,
+        # External assets have their own refresh workflow; outages there must
+        # not delay publishing newly analyzed domestic stocks.
+        refresh_external_assets=False,
     )
     dashboard_path = write_dashboard(ranked_df, portfolio_df, bar_fig, bubble_fig, heatmap_fig)
 

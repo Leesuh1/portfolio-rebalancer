@@ -14,6 +14,20 @@ type PortfolioRow = {
 };
 
 type RankingRow = {
+  "보통주발행주식수"?: number | null;
+  "우선주발행주식수"?: number | null;
+  "총발행주식수"?: number | null;
+  "발행주식수조회시각"?: string | null;
+  "가치평가제외사유"?: string | null;
+  "전망EPS"?: number | null;
+  "EPS_기준연도"?: number | null;
+  "전망주당영업이익"?: number | null;
+  "주당영업이익_기준연도"?: number | null;
+  "전년도배당성향"?: number | null;
+  "배당성향_기준연도"?: number | null;
+  priceAsOf?: string | null;
+  priceFallback?: boolean;
+  priceSource?: string | null;
   "종목코드": string;
   "랭킹": number;
   "종목명": string;
@@ -34,11 +48,15 @@ type RankingRow = {
 };
 
 export type DashboardData = {
+  valuationMeta?: { method: string; forecastYear: number; updatedAt: string };
   generatedAt: string;
   domesticDataMeta?: {
     priceUpdatedAt: string | null;
     forecastUpdatedAt: string | null;
     priceFallbackCount?: number | null;
+    priceCheckedAt?: string | null;
+    priceSuccessCount?: number;
+    priceTotalCount?: number;
   };
   externalDataMeta?: {
     priceUpdatedAt: string | null;
@@ -72,6 +90,7 @@ export type DashboardData = {
   selectedGicodes: string[];
   excludedStocks: string[];
   excludedDetails?: Array<{
+    "종목코드"?: string | null;
     "종목명": string;
     "사유": string;
   }>;
@@ -192,6 +211,7 @@ async function getUsdKrwExchangeRate() {
   const url = "https://m.stock.naver.com/marketindex/exchange/FX_USDKRW";
   try {
     const response = await fetch(url, {
+      signal: AbortSignal.timeout(10000),
       next: { revalidate: EXTERNAL_ASSET_REVALIDATE_SECONDS }
     });
 
@@ -237,286 +257,18 @@ function extractJsonValue<T>(html: string, pattern: RegExp, parser: (value: stri
   return parser(match[1]);
 }
 
-function parseFiniteNumber(value: string | null | undefined) {
-  if (!value) {
-    return null;
-  }
-  const parsed = Number(value.replaceAll(",", ""));
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-type StooqDailyMetrics = {
-  nativePrice: number;
-  tradedAt: string | null;
-  changePct?: number;
-};
-
-async function getStooqDailyMetrics(ticker: string): Promise<StooqDailyMetrics | null> {
-  try {
-    const [latestCsv, historyCsv] = await Promise.all([
-      fetch(`https://stooq.com/q/l/?s=${ticker}&i=d`, {
-        next: { revalidate: EXTERNAL_ASSET_REVALIDATE_SECONDS }
-      }).then((response) => response.text()),
-      fetch(`https://stooq.com/q/d/l/?s=${ticker}&i=d`, {
-        next: { revalidate: EXTERNAL_ASSET_REVALIDATE_SECONDS }
-      }).then((response) => response.text())
-    ]);
-
-    const latestParts = latestCsv.trim().split(",");
-    if (latestParts.length < 7) {
-      return null;
-    }
-
-    const [, latestDate, , , , , latestClose] = latestParts;
-    const nativePrice = parseFiniteNumber(latestClose);
-    if (nativePrice === null) {
-      return null;
-    }
-
-    const historyLines = historyCsv
-      .trim()
-      .split(/\r?\n/)
-      .slice(1)
-      .filter(Boolean);
-    const previousRow = historyLines.at(-2)?.split(",");
-    const previousClose = parseFiniteNumber(previousRow?.[4] ?? null);
-    const changePct =
-      previousClose && previousClose > 0
-        ? ((nativePrice - previousClose) / previousClose) * 100
-        : undefined;
-
-    return {
-      nativePrice,
-      tradedAt: buildNaverExchangeDateLabel(latestDate ?? null),
-      changePct
-    };
-  } catch {
-    return null;
-  }
-}
-
-function mergeExtraAsset(
-  snapshotItem: DashboardData["extraAssetUniverse"][number] | undefined,
-  liveItem: DashboardData["extraAssetUniverse"][number]
-) {
-  return {
-    ...snapshotItem,
-    ...liveItem,
-    changePct: liveItem.changePct ?? snapshotItem?.changePct
-  };
-}
-
-async function getGoldEtfAsset(exchangeRate: number) {
-  try {
-    const metrics = await getStooqDailyMetrics("gld.us");
-    if (!metrics) {
-      return null;
-    }
-
-    return {
-      code: "ALT:GLD",
-      name: "금 (GLD)",
-      market: "금",
-      category: "gold" as const,
-      currentPrice: metrics.nativePrice * exchangeRate,
-      nativePrice: metrics.nativePrice,
-      nativeCurrency: "USD",
-      tradedAt: metrics.tradedAt,
-      changePct: metrics.changePct,
-      quantityStep: 1,
-      quantityPrecision: 0,
-      unitLabel: "주",
-      priceInputMode: "usd" as const
-    };
-  } catch {
-    return null;
-  }
-}
-
-async function getNaverBitcoinPrice() {
-  const url = "https://m.stock.naver.com/crypto/UPBIT/BTC";
-  try {
-    const html = await fetch(url, { next: { revalidate: EXTERNAL_ASSET_REVALIDATE_SECONDS } }).then((response) => response.text());
-    const price = extractJsonValue(html, /"tradePrice":([\d.]+)/, (value) => {
-      const parsed = Number(value);
-      return Number.isFinite(parsed) ? parsed : null;
-    });
-
-    if (!price) {
-      return null;
-    }
-
-    return {
-      code: "ALT:BTC",
-      name: "비트코인",
-      market: "가상자산",
-      category: "crypto" as const,
-      currentPrice: price,
-      nativePrice: price,
-      nativeCurrency: "KRW",
-      tradedAt: buildNaverExchangeDateLabel(extractJsonValue(html, /"koreaTradedAt":"([^"]+)"/, (value) => value)),
-      changePct:
-        extractJsonValue(html, /"fluctuationsRatio":(-?[\d.]+)/, (value) => {
-          const parsed = Number(value);
-          return Number.isFinite(parsed) ? parsed : null;
-        }) ??
-        extractJsonValue(html, /"changeRate":(-?[\d.]+)/, (value) => {
-          const parsed = Number(value);
-          return Number.isFinite(parsed) ? parsed : null;
-        }) ??
-        undefined,
-      quantityStep: 0.000001,
-      quantityPrecision: 6,
-      unitLabel: "BTC",
-      priceInputMode: "krw" as const
-    };
-  } catch {
-    return null;
-  }
-}
-
-async function getNaverEthereumPrice() {
-  const url = "https://m.stock.naver.com/crypto/UPBIT/ETH";
-  try {
-    const html = await fetch(url, { next: { revalidate: EXTERNAL_ASSET_REVALIDATE_SECONDS } }).then((response) => response.text());
-    const price = extractJsonValue(html, /"tradePrice":([\d.]+)/, (value) => {
-      const parsed = Number(value);
-      return Number.isFinite(parsed) ? parsed : null;
-    });
-
-    if (!price) {
-      return null;
-    }
-
-    return {
-      code: "ALT:ETH",
-      name: "이더리움",
-      market: "가상자산",
-      category: "crypto" as const,
-      currentPrice: price,
-      nativePrice: price,
-      nativeCurrency: "KRW",
-      tradedAt: buildNaverExchangeDateLabel(extractJsonValue(html, /"koreaTradedAt":"([^"]+)"/, (value) => value)),
-      changePct:
-        extractJsonValue(html, /"fluctuationsRatio":(-?[\d.]+)/, (value) => {
-          const parsed = Number(value);
-          return Number.isFinite(parsed) ? parsed : null;
-        }) ??
-        extractJsonValue(html, /"changeRate":(-?[\d.]+)/, (value) => {
-          const parsed = Number(value);
-          return Number.isFinite(parsed) ? parsed : null;
-        }) ??
-        undefined,
-      quantityStep: 0.000001,
-      quantityPrecision: 6,
-      unitLabel: "ETH",
-      priceInputMode: "krw" as const
-    };
-  } catch {
-    return null;
-  }
-}
-
-async function getUsdCashAsset(exchangeRate: number, asOf: string | null, changePct?: number) {
-  return {
-    code: "ALT:USD",
-    name: "달러",
-    market: "달러",
-    category: "usd_cash" as const,
-    currentPrice: exchangeRate,
-    nativePrice: 1,
-    nativeCurrency: "USD",
-    tradedAt: asOf,
-    changePct,
-    quantityStep: 0.01,
-    quantityPrecision: 2,
-    unitLabel: "USD",
-    priceInputMode: "krw" as const
-  };
-}
-
-const usTopAssets = [
-  { code: "ALT:US:MSFT", reutersCode: "MSFT.O", stooqTicker: "msft.us", name: "Microsoft" },
-  { code: "ALT:US:AAPL", reutersCode: "AAPL.O", stooqTicker: "aapl.us", name: "Apple" },
-  { code: "ALT:US:NVDA", reutersCode: "NVDA.O", stooqTicker: "nvda.us", name: "NVIDIA" },
-  { code: "ALT:US:AMZN", reutersCode: "AMZN.O", stooqTicker: "amzn.us", name: "Amazon" },
-  { code: "ALT:US:GOOGL", reutersCode: "GOOGL.O", stooqTicker: "googl.us", name: "Alphabet" },
-  { code: "ALT:US:META", reutersCode: "META.O", stooqTicker: "meta.us", name: "Meta" },
-  { code: "ALT:US:BRKB", reutersCode: "BRK.B", stooqTicker: "brk-b.us", name: "Berkshire Hathaway B" },
-  { code: "ALT:US:AVGO", reutersCode: "AVGO.O", stooqTicker: "avgo.us", name: "Broadcom" },
-  { code: "ALT:US:TSLA", reutersCode: "TSLA.O", stooqTicker: "tsla.us", name: "Tesla" },
-  { code: "ALT:US:JPM", reutersCode: "JPM.N", stooqTicker: "jpm.us", name: "JPMorgan Chase" }
-] as const;
-
-async function getUsStockUniverse(exchangeRate: number) {
-  const results = await Promise.all(
-    usTopAssets.map(async (item) => {
-      try {
-        const metrics = await getStooqDailyMetrics(item.stooqTicker);
-        if (!metrics) {
-          return null;
-        }
-        return {
-          code: item.code,
-          name: item.name,
-          market: "미국주식",
-          category: "us_stock" as const,
-          currentPrice: metrics.nativePrice * exchangeRate,
-          nativePrice: metrics.nativePrice,
-          nativeCurrency: "USD",
-          tradedAt: metrics.tradedAt,
-          changePct: metrics.changePct,
-          quantityStep: 1,
-          quantityPrecision: 0,
-          unitLabel: "주",
-          priceInputMode: "usd" as const
-        };
-      } catch {
-        return null;
-      }
-    })
-  );
-
-  return results.filter((item): item is NonNullable<typeof item> => Boolean(item));
-}
 
 export async function getDashboardData(): Promise<DashboardData> {
   const filePath = path.join(process.cwd(), "public", "data", "dashboard_data.json");
-
   try {
-    const raw = await fs.readFile(filePath, "utf-8");
-    const parsed = JSON.parse(raw) as Partial<DashboardData>;
-    const snapshotExchangeRate = parsed.exchangeRate ?? fallbackData.exchangeRate;
-    const snapshotExtraAssets = parsed.extraAssetUniverse ?? [];
-    const exchangeRate = await getUsdKrwExchangeRate();
-    const effectiveExchangeRate = exchangeRate.fallback ? snapshotExchangeRate : exchangeRate;
-    const [usdCashAsset, goldAsset, bitcoinAsset, ethereumAsset, usStockUniverse] = await Promise.all([
-      getUsdCashAsset(effectiveExchangeRate.value, effectiveExchangeRate.asOf, effectiveExchangeRate.changePct),
-      getGoldEtfAsset(effectiveExchangeRate.value),
-      getNaverBitcoinPrice(),
-      getNaverEthereumPrice(),
-      getUsStockUniverse(effectiveExchangeRate.value)
-    ]);
-
-    const liveAssets = [
-      usdCashAsset,
-      ...(goldAsset ? [goldAsset] : []),
-      ...(bitcoinAsset ? [bitcoinAsset] : []),
-      ...(ethereumAsset ? [ethereumAsset] : []),
-      ...usStockUniverse
-    ];
-    const mergedExtraAssetUniverse = new Map(snapshotExtraAssets.map((item) => [item.code, item]));
-    liveAssets.forEach((item) => {
-      mergedExtraAssetUniverse.set(item.code, mergeExtraAsset(mergedExtraAssetUniverse.get(item.code), item));
-    });
-
-    return {
-      ...fallbackData,
-      ...parsed,
-      exchangeRate: effectiveExchangeRate,
-      extraAssetUniverse: [...mergedExtraAssetUniverse.values()]
-    };
-  } catch {
+    const parsed = JSON.parse(await fs.readFile(filePath, "utf-8")) as Partial<DashboardData>;
+    const liveExchangeRate = await getUsdKrwExchangeRate();
+    const exchangeRate = liveExchangeRate.fallback
+      ? { ...(parsed.exchangeRate ?? fallbackData.exchangeRate), fallback: true }
+      : liveExchangeRate;
+    return { ...fallbackData, ...parsed, exchangeRate };
+  } catch (error) {
+    console.error("Dashboard snapshot could not be loaded", error);
     return fallbackData;
   }
 }

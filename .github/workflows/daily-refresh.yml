@@ -33,6 +33,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Test domestic quote parsing and fallback handling
+        run: python -m unittest discover -s tests -v
+
       - name: Rebuild dashboard outputs
         run: python portfolio_dashboard.py
 
