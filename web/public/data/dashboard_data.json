@@ -9,13 +9,13 @@
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-12-02T19:06:40+09:00"
+    "priceUpdatedAt": "2026-12-03T21:40:06+09:00"
   },
   "exchangeRate": {
-    "value": 1328.8,
-    "asOf": "2026-12-02",
-    "updatedAt": "2026-12-02 19:03",
-    "changePct": -0.02,
+    "value": 1322.8,
+    "asOf": "2026-12-03",
+    "updatedAt": "2026-12-03 21:36",
+    "changePct": -0.35,
     "source": "네이버 증권",
     "fallback": false
   },
@@ -25,11 +25,11 @@
       "name": "달러",
       "market": "달러",
       "category": "usd_cash",
-      "currentPrice": 1328.8,
+      "currentPrice": 1322.8,
       "nativePrice": 1,
       "nativeCurrency": "USD",
-      "tradedAt": "2026-12-02",
-      "changePct": -0.02,
+      "tradedAt": "2026-12-03",
+      "changePct": -0.35,
       "quantityStep": 0.01,
       "quantityPrecision": 2,
       "unitLabel": "USD",
