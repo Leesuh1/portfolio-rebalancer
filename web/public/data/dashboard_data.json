@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:52:54+09:00",
+  "generatedAt": "2026-12-07T07:23:50+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-04T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-06T01:23:32+09:00",
@@ -9,12 +9,12 @@
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-12-06T21:52:54+09:00"
+    "priceUpdatedAt": "2026-12-07T07:23:50+09:00"
   },
   "exchangeRate": {
     "value": 1321.0,
-    "asOf": "2026-12-06",
-    "updatedAt": "2026-12-06 17:35",
+    "asOf": "2026-12-07",
+    "updatedAt": "2026-12-07 06:58",
     "changePct": 0.0,
     "source": "네이버 증권",
     "fallback": false
@@ -28,7 +28,7 @@
       "currentPrice": 1321.0,
       "nativePrice": 1,
       "nativeCurrency": "USD",
-      "tradedAt": "2026-12-06",
+      "tradedAt": "2026-12-07",
       "changePct": 0.0,
       "quantityStep": 0.01,
       "quantityPrecision": 2,
