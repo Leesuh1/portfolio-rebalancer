@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:10:42+09:00",
+  "generatedAt": "2026-12-09T20:42:14+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-09T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-09T04:32:57+09:00",
@@ -9,13 +9,13 @@
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-12-09T09:18:10+09:00"
+    "priceUpdatedAt": "2026-12-09T20:42:14+09:00"
   },
   "exchangeRate": {
-    "value": 1323.6,
+    "value": 1321.2,
     "asOf": "2026-12-09",
-    "updatedAt": "2026-12-09 09:16",
-    "changePct": 0.31,
+    "updatedAt": "2026-12-09 20:40",
+    "changePct": 0.13,
     "source": "네이버 증권",
     "fallback": false
   },
@@ -25,11 +25,11 @@
       "name": "달러",
       "market": "달러",
       "category": "usd_cash",
-      "currentPrice": 1323.6,
+      "currentPrice": 1321.2,
       "nativePrice": 1,
       "nativeCurrency": "USD",
       "tradedAt": "2026-12-09",
-      "changePct": 0.31,
+      "changePct": 0.13,
       "quantityStep": 0.01,
       "quantityPrecision": 2,
       "unitLabel": "USD",
