@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T03:53:19+09:00",
+  "generatedAt": "2026-12-10T05:38:16+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-09T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-09T04:32:57+09:00",
-    "priceFallbackCount": 54,
-    "priceCheckedAt": "2026-12-10T03:52:54+09:00",
-    "priceSuccessCount": 2921,
+    "priceFallbackCount": 243,
+    "priceCheckedAt": "2026-12-10T05:37:52+09:00",
+    "priceSuccessCount": 2732,
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
@@ -28892,7 +28892,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.5538789804122992
     },
     {
@@ -37666,7 +37666,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.36925102470220633
     },
     {
@@ -37830,7 +37830,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.3648759377454275
     },
     {
@@ -38035,7 +38035,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.36050548670867316
     },
     {
@@ -39347,7 +39347,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.3292879435043948
     },
     {
@@ -39429,7 +39429,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.3282626779435617
     },
     {
@@ -39593,7 +39593,7 @@
       "순현금지표 소스": "순차입금비율",
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false,
+      "priceFallback": true,
       "종합점수": 0.32262834857767714
     },
     {
@@ -47461,7 +47461,7 @@
       "전일종가대비등락률": -0.74,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A347850",
@@ -47475,7 +47475,7 @@
       "전일종가대비등락률": -15.04,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A080220",
@@ -47909,7 +47909,7 @@
       "전일종가대비등락률": 4.74,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A017800",
@@ -47951,7 +47951,7 @@
       "전일종가대비등락률": -1.63,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A097950",
@@ -48007,7 +48007,7 @@
       "전일종가대비등락률": -2.1,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A012750",
@@ -48063,7 +48063,7 @@
       "전일종가대비등락률": 1.15,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A005850",
@@ -48119,7 +48119,7 @@
       "전일종가대비등락률": -0.6,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A028670",
@@ -48189,7 +48189,7 @@
       "전일종가대비등락률": -1.4,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A026960",
@@ -49995,7 +49995,7 @@
       "전일종가대비등락률": -2.69,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A038500",
@@ -51241,7 +51241,7 @@
       "전일종가대비등락률": 3.16,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A108320",
@@ -52011,7 +52011,7 @@
       "전일종가대비등락률": -0.77,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A348370",
@@ -52025,7 +52025,7 @@
       "전일종가대비등락률": -14.72,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A036810",
@@ -52095,7 +52095,7 @@
       "전일종가대비등락률": 0.93,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A014820",
@@ -52235,7 +52235,7 @@
       "전일종가대비등락률": -1.23,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A124500",
@@ -52263,7 +52263,7 @@
       "전일종가대비등락률": -0.63,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A112040",
@@ -52347,7 +52347,7 @@
       "전일종가대비등락률": -1.36,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A268280",
@@ -54559,7 +54559,7 @@
       "전일종가대비등락률": 2.07,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0120G0",
@@ -55679,7 +55679,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A108670",
@@ -55749,7 +55749,7 @@
       "전일종가대비등락률": -1.6,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A182400",
@@ -55791,7 +55791,7 @@
       "전일종가대비등락률": -2.52,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A033270",
@@ -55847,7 +55847,7 @@
       "전일종가대비등락률": 0.78,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A001390",
@@ -55917,7 +55917,7 @@
       "전일종가대비등락률": 3.77,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A064820",
@@ -56029,7 +56029,7 @@
       "전일종가대비등락률": -2.47,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A036800",
@@ -56407,7 +56407,7 @@
       "전일종가대비등락률": -2.8,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A267980",
@@ -56491,7 +56491,7 @@
       "전일종가대비등락률": 0.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A456010",
@@ -56673,7 +56673,7 @@
       "전일종가대비등락률": -1.4,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A003960",
@@ -56827,7 +56827,7 @@
       "전일종가대비등락률": -2.36,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A900140",
@@ -56855,7 +56855,7 @@
       "전일종가대비등락률": -0.92,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A365270",
@@ -56869,7 +56869,7 @@
       "전일종가대비등락률": -1.1,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A002320",
@@ -56911,7 +56911,7 @@
       "전일종가대비등락률": 4.47,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A476450",
@@ -56925,7 +56925,7 @@
       "전일종가대비등락률": -0.02,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A200130",
@@ -56939,7 +56939,7 @@
       "전일종가대비등락률": 0.99,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A042370",
@@ -56981,7 +56981,7 @@
       "전일종가대비등락률": 0.02,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A445090",
@@ -56995,7 +56995,7 @@
       "전일종가대비등락률": -0.92,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0030R0",
@@ -57023,7 +57023,7 @@
       "전일종가대비등락률": 2.57,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A004430",
@@ -57051,7 +57051,7 @@
       "전일종가대비등락률": -1.34,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A004360",
@@ -57079,7 +57079,7 @@
       "전일종가대비등락률": 0.46,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A272110",
@@ -57107,7 +57107,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A043370",
@@ -57205,7 +57205,7 @@
       "전일종가대비등락률": -1.96,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A439090",
@@ -57555,7 +57555,7 @@
       "전일종가대비등락률": 3.4,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A025000",
@@ -59123,7 +59123,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A035510",
@@ -59165,7 +59165,7 @@
       "전일종가대비등락률": -1.17,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A053690",
@@ -59613,7 +59613,7 @@
       "전일종가대비등락률": -1.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A400760",
@@ -60145,7 +60145,7 @@
       "전일종가대비등락률": -0.91,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A002150",
@@ -60173,7 +60173,7 @@
       "전일종가대비등락률": 0.11,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A950140",
@@ -60187,7 +60187,7 @@
       "전일종가대비등락률": -2.33,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A000860",
@@ -60341,7 +60341,7 @@
       "전일종가대비등락률": 0.02,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A011785",
@@ -60551,7 +60551,7 @@
       "전일종가대비등락률": -4.46,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A001045",
@@ -61377,7 +61377,7 @@
       "전일종가대비등락률": -1.16,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A024060",
@@ -61419,7 +61419,7 @@
       "전일종가대비등락률": 0.24,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A049720",
@@ -61559,7 +61559,7 @@
       "전일종가대비등락률": -0.38,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A041020",
@@ -61615,7 +61615,7 @@
       "전일종가대비등락률": -6.56,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A000700",
@@ -61671,7 +61671,7 @@
       "전일종가대비등락률": 0.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A078070",
@@ -61727,7 +61727,7 @@
       "전일종가대비등락률": -3.04,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A000020",
@@ -61797,7 +61797,7 @@
       "전일종가대비등락률": -0.59,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A232680",
@@ -61825,7 +61825,7 @@
       "전일종가대비등락률": 1.44,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A008350",
@@ -62259,7 +62259,7 @@
       "전일종가대비등락률": 6.38,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A012320",
@@ -62301,7 +62301,7 @@
       "전일종가대비등락률": -1.45,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A114840",
@@ -62399,7 +62399,7 @@
       "전일종가대비등락률": 0.57,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A081000",
@@ -62455,7 +62455,7 @@
       "전일종가대비등락률": -2.46,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A069510",
@@ -62497,7 +62497,7 @@
       "전일종가대비등락률": 24.87,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A126640",
@@ -62539,7 +62539,7 @@
       "전일종가대비등락률": 0.98,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A042600",
@@ -62567,7 +62567,7 @@
       "전일종가대비등락률": 0.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A001540",
@@ -66109,7 +66109,7 @@
       "전일종가대비등락률": 0.21,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A088130",
@@ -66235,7 +66235,7 @@
       "전일종가대비등락률": -0.88,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A950250",
@@ -66249,7 +66249,7 @@
       "전일종가대비등락률": -1.34,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A362320",
@@ -66263,7 +66263,7 @@
       "전일종가대비등락률": -2.13,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A217820",
@@ -66431,7 +66431,7 @@
       "전일종가대비등락률": 6.53,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A047560",
@@ -66487,7 +66487,7 @@
       "전일종가대비등락률": 0.77,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A014950",
@@ -66529,7 +66529,7 @@
       "전일종가대비등락률": -0.51,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A263720",
@@ -66613,7 +66613,7 @@
       "전일종가대비등락률": -3.69,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A002600",
@@ -66641,7 +66641,7 @@
       "전일종가대비등락률": -0.58,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A004650",
@@ -66669,7 +66669,7 @@
       "전일종가대비등락률": -3.73,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A078890",
@@ -66823,7 +66823,7 @@
       "전일종가대비등락률": 0.08,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A389030",
@@ -67061,7 +67061,7 @@
       "전일종가대비등락률": -1.82,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0137V0",
@@ -67075,7 +67075,7 @@
       "전일종가대비등락률": -1.98,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A004140",
@@ -67117,7 +67117,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A173130",
@@ -67145,7 +67145,7 @@
       "전일종가대비등락률": -1.14,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A005740",
@@ -67215,7 +67215,7 @@
       "전일종가대비등락률": -0.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A330730",
@@ -67229,7 +67229,7 @@
       "전일종가대비등락률": 1.59,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A083790",
@@ -67257,7 +67257,7 @@
       "전일종가대비등락률": 2.79,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A302550",
@@ -67271,7 +67271,7 @@
       "전일종가대비등락률": 0.39,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A107600",
@@ -69371,7 +69371,7 @@
       "전일종가대비등락률": 2.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A026150",
@@ -69413,7 +69413,7 @@
       "전일종가대비등락률": 1.24,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A013360",
@@ -69525,7 +69525,7 @@
       "전일종가대비등락률": 0.01,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A088390",
@@ -69581,7 +69581,7 @@
       "전일종가대비등락률": -3.31,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A024740",
@@ -69609,7 +69609,7 @@
       "전일종가대비등락률": 0.05,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A085310",
@@ -70505,7 +70505,7 @@
       "전일종가대비등락률": 1.62,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A442260",
@@ -70519,7 +70519,7 @@
       "전일종가대비등락률": -1.76,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A003780",
@@ -70561,7 +70561,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0015N0",
@@ -70687,7 +70687,7 @@
       "전일종가대비등락률": -6.07,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A005870",
@@ -70715,7 +70715,7 @@
       "전일종가대비등락률": 3.99,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A046210",
@@ -70827,7 +70827,7 @@
       "전일종가대비등락률": -2.38,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A225190",
@@ -71387,7 +71387,7 @@
       "전일종가대비등락률": 0.06,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A044340",
@@ -71849,7 +71849,7 @@
       "전일종가대비등락률": 0.66,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A448710",
@@ -71863,7 +71863,7 @@
       "전일종가대비등락률": -0.98,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A263690",
@@ -71891,7 +71891,7 @@
       "전일종가대비등락률": -1.92,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A064240",
@@ -73347,7 +73347,7 @@
       "전일종가대비등락률": 1.59,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A317690",
@@ -73361,7 +73361,7 @@
       "전일종가대비등락률": 0.92,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A170790",
@@ -73459,7 +73459,7 @@
       "전일종가대비등락률": -2.62,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A053980",
@@ -73529,7 +73529,7 @@
       "전일종가대비등락률": -0.81,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A069460",
@@ -73571,7 +73571,7 @@
       "전일종가대비등락률": -2.29,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A314140",
@@ -73585,7 +73585,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A053270",
@@ -73613,7 +73613,7 @@
       "전일종가대비등락률": -0.2,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A442090",
@@ -73627,7 +73627,7 @@
       "전일종가대비등락률": -0.32,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A011230",
@@ -73683,7 +73683,7 @@
       "전일종가대비등락률": 0.39,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A134580",
@@ -73865,7 +73865,7 @@
       "전일종가대비등락률": -1.42,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A090080",
@@ -73949,7 +73949,7 @@
       "전일종가대비등락률": -0.17,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A015710",
@@ -73991,7 +73991,7 @@
       "전일종가대비등락률": -0.67,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A372910",
@@ -74089,7 +74089,7 @@
       "전일종가대비등락률": -1.72,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A023350",
@@ -74117,7 +74117,7 @@
       "전일종가대비등락률": -2.16,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A056700",
@@ -74201,7 +74201,7 @@
       "전일종가대비등락률": -0.73,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A238120",
@@ -75111,7 +75111,7 @@
       "전일종가대비등락률": -1.68,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A261200",
@@ -75279,7 +75279,7 @@
       "전일종가대비등락률": -1.67,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A066130",
@@ -75727,7 +75727,7 @@
       "전일종가대비등락률": -0.83,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A321820",
@@ -75783,7 +75783,7 @@
       "전일종가대비등락률": -3.74,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A065500",
@@ -75979,7 +75979,7 @@
       "전일종가대비등락률": -0.09,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A290120",
@@ -77099,7 +77099,7 @@
       "전일종가대비등락률": -0.54,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A087600",
@@ -77281,7 +77281,7 @@
       "전일종가대비등락률": 5.81,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A027740",
@@ -77323,7 +77323,7 @@
       "전일종가대비등락률": 2.92,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A083550",
@@ -77351,7 +77351,7 @@
       "전일종가대비등락률": -0.97,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A263920",
@@ -78569,7 +78569,7 @@
       "전일종가대비등락률": -0.34,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A038620",
@@ -78597,7 +78597,7 @@
       "전일종가대비등락률": -1.07,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A476080",
@@ -78611,7 +78611,7 @@
       "전일종가대비등락률": -1.74,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A457600",
@@ -78625,7 +78625,7 @@
       "전일종가대비등락률": -13.46,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A106240",
@@ -78695,7 +78695,7 @@
       "전일종가대비등락률": 0.68,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0184E0",
@@ -78709,7 +78709,7 @@
       "전일종가대비등락률": -0.72,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A088340",
@@ -78765,7 +78765,7 @@
       "전일종가대비등락률": 3.44,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A008250",
@@ -78821,7 +78821,7 @@
       "전일종가대비등락률": 0.85,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A177830",
@@ -78863,7 +78863,7 @@
       "전일종가대비등락률": -0.08,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A066910",
@@ -78905,7 +78905,7 @@
       "전일종가대비등락률": 0.05,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A088790",
@@ -78947,7 +78947,7 @@
       "전일종가대비등락률": -0.2,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A288980",
@@ -78961,7 +78961,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A131090",
@@ -79003,7 +79003,7 @@
       "전일종가대비등락률": -1.09,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A099390",
@@ -79255,7 +79255,7 @@
       "전일종가대비등락률": -0.22,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A033200",
@@ -79283,7 +79283,7 @@
       "전일종가대비등락률": -0.42,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A002025",
@@ -79437,7 +79437,7 @@
       "전일종가대비등락률": 0.1,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A001380",
@@ -79703,7 +79703,7 @@
       "전일종가대비등락률": -1.77,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A270520",
@@ -79759,7 +79759,7 @@
       "전일종가대비등락률": -0.39,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A002355",
@@ -81873,7 +81873,7 @@
       "전일종가대비등락률": -0.32,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A001420",
@@ -81957,7 +81957,7 @@
       "전일종가대비등락률": -1.27,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A488290",
@@ -81971,7 +81971,7 @@
       "전일종가대비등락률": -2.15,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A139670",
@@ -81999,7 +81999,7 @@
       "전일종가대비등락률": 8.92,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A051780",
@@ -82027,7 +82027,7 @@
       "전일종가대비등락률": -4.17,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A014100",
@@ -82125,7 +82125,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A038530",
@@ -82489,7 +82489,7 @@
       "전일종가대비등락률": 0.52,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A060900",
@@ -82531,7 +82531,7 @@
       "전일종가대비등락률": 10.11,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A015260",
@@ -82559,7 +82559,7 @@
       "전일종가대비등락률": -5.19,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A058450",
@@ -82587,7 +82587,7 @@
       "전일종가대비등락률": -1.75,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A224060",
@@ -82601,7 +82601,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A140430",
@@ -82629,7 +82629,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A060230",
@@ -82657,7 +82657,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A291230",
@@ -82671,7 +82671,7 @@
       "전일종가대비등락률": 1.91,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A335870",
@@ -82685,7 +82685,7 @@
       "전일종가대비등락률": -5.28,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A050760",
@@ -82727,7 +82727,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A900270",
@@ -82881,7 +82881,7 @@
       "전일종가대비등락률": 1.47,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A104520",
@@ -82895,7 +82895,7 @@
       "전일종가대비등락률": 0.67,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A085810",
@@ -82965,7 +82965,7 @@
       "전일종가대비등락률": 2.77,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A131760",
@@ -83007,7 +83007,7 @@
       "전일종가대비등락률": 0.05,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A487750",
@@ -83021,7 +83021,7 @@
       "전일종가대비등락률": -1.04,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A083640",
@@ -83161,7 +83161,7 @@
       "전일종가대비등락률": -1.16,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A032680",
@@ -83287,7 +83287,7 @@
       "전일종가대비등락률": 0.89,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A005725",
@@ -83357,7 +83357,7 @@
       "전일종가대비등락률": -1.6,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A239340",
@@ -83441,7 +83441,7 @@
       "전일종가대비등락률": 0.25,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A101000",
@@ -83497,7 +83497,7 @@
       "전일종가대비등락률": 0.09,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A279600",
@@ -83889,7 +83889,7 @@
       "전일종가대비등락률": -1.45,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0004G0",
@@ -83903,7 +83903,7 @@
       "전일종가대비등락률": -0.56,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A489480",
@@ -83917,7 +83917,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A275630",
@@ -83931,7 +83931,7 @@
       "전일종가대비등락률": 6.83,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A244460",
@@ -83945,7 +83945,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A018620",
@@ -83973,7 +83973,7 @@
       "전일종가대비등락률": -0.63,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A191410",
@@ -83987,7 +83987,7 @@
       "전일종가대비등락률": -9.67,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A115530",
@@ -84029,7 +84029,7 @@
       "전일종가대비등락률": 1.46,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A240600",
@@ -84043,7 +84043,7 @@
       "전일종가대비등락률": -4.12,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A368600",
@@ -84057,7 +84057,7 @@
       "전일종가대비등락률": 2.84,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A481890",
@@ -84071,7 +84071,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A154040",
@@ -84099,7 +84099,7 @@
       "전일종가대비등락률": -1.65,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0096B0",
@@ -84197,7 +84197,7 @@
       "전일종가대비등락률": -0.67,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0099X0",
@@ -84267,7 +84267,7 @@
       "전일종가대비등락률": 0.98,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A435550",
@@ -84281,7 +84281,7 @@
       "전일종가대비등락률": -0.31,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A065420",
@@ -84309,7 +84309,7 @@
       "전일종가대비등락률": -3.86,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A489730",
@@ -84323,7 +84323,7 @@
       "전일종가대비등락률": -0.49,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0093G0",
@@ -84379,7 +84379,7 @@
       "전일종가대비등락률": 0.0,
       "priceAsOf": "2026-12-09T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A900100",
@@ -86115,7 +86115,7 @@
       "전일종가대비등락률": -0.2,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A215620",
@@ -86129,7 +86129,7 @@
       "전일종가대비등락률": 0.72,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A0184V0",
@@ -86143,7 +86143,7 @@
       "전일종가대비등락률": -0.82,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A900120",
@@ -86213,7 +86213,7 @@
       "전일종가대비등락률": -0.2,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A474930",
@@ -86297,7 +86297,7 @@
       "전일종가대비등락률": -0.23,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A473000",
@@ -86339,7 +86339,7 @@
       "전일종가대비등락률": -0.06,
       "priceAsOf": "2026-12-09T15:30:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A000325",
@@ -87115,6 +87115,6 @@
   "valuationMeta": {
     "method": "price / forecast EPS",
     "forecastYear": 2028,
-    "updatedAt": "2026-12-10T03:53:19+09:00"
+    "updatedAt": "2026-12-10T05:38:16+09:00"
   }
 }
