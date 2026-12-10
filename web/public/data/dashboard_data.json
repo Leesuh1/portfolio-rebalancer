@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-11T04:31:58+09:00",
+  "generatedAt": "2026-12-11T05:47:42+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-10T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-10T07:28:37+09:00",
-    "priceFallbackCount": 54,
-    "priceCheckedAt": "2026-12-11T04:31:42+09:00",
-    "priceSuccessCount": 2921,
+    "priceFallbackCount": 55,
+    "priceCheckedAt": "2026-12-11T05:47:16+09:00",
+    "priceSuccessCount": 2920,
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
@@ -86906,7 +86906,7 @@
       "전일종가대비등락률": -47.78,
       "priceAsOf": "2026-12-10T20:00:00+09:00",
       "priceSource": "Naver KRX",
-      "priceFallback": false
+      "priceFallback": true
     },
     {
       "종목코드": "A222160",
@@ -87080,6 +87080,6 @@
   "valuationMeta": {
     "method": "price / forecast EPS",
     "forecastYear": 2028,
-    "updatedAt": "2026-12-11T04:31:58+09:00"
+    "updatedAt": "2026-12-11T05:47:42+09:00"
   }
 }
