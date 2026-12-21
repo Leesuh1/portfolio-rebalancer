@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T21:54:39+09:00",
+  "generatedAt": "2026-12-21T23:56:25+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-21T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-20T22:21:28+09:00",
     "priceFallbackCount": 56,
-    "priceCheckedAt": "2026-12-21T21:54:12+09:00",
+    "priceCheckedAt": "2026-12-21T23:55:59+09:00",
     "priceSuccessCount": 2919,
     "priceTotalCount": 2975
   },
@@ -87605,6 +87605,6 @@
   "valuationMeta": {
     "method": "price / forecast EPS",
     "forecastYear": 2028,
-    "updatedAt": "2026-12-21T21:54:39+09:00"
+    "updatedAt": "2026-12-21T23:56:25+09:00"
   }
 }
