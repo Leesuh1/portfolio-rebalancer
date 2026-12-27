@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:49:47+09:00",
+  "generatedAt": "2026-12-27T18:49:04+09:00",
   "domesticDataMeta": {
     "priceUpdatedAt": "2026-12-24T20:00:00+09:00",
     "forecastUpdatedAt": "2026-12-26T23:12:15+09:00",
@@ -9,7 +9,7 @@
     "priceTotalCount": 2975
   },
   "externalDataMeta": {
-    "priceUpdatedAt": "2026-12-27T11:49:47+09:00"
+    "priceUpdatedAt": "2026-12-27T18:49:04+09:00"
   },
   "exchangeRate": {
     "value": 1340.2,
